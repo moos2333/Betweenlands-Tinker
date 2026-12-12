@@ -4,9 +4,10 @@ import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.registries.IForgeRegistryEntry;
-import slimeknights.tconstruct.library.Util;
+import com.npstra.tinkerbetweenlands.Tags;
 import slimeknights.tconstruct.library.tools.ToolCore;
 import slimeknights.tconstruct.library.utils.TagUtil;
 import slimeknights.tconstruct.library.utils.TinkerUtil;
@@ -19,7 +20,7 @@ public class SilkRepairRecipe extends IForgeRegistryEntry.Impl<IRecipe> implemen
     private static final int REPAIR_PER_SILK = 5;
 
     public SilkRepairRecipe() {
-        setRegistryName(Util.getResource("silk_repair"));
+        setRegistryName(new ResourceLocation(Tags.MOD_ID, "silk_repair"));
     }
 
     @Override

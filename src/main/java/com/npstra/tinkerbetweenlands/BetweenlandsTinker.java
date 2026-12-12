@@ -41,7 +41,7 @@ public class BetweenlandsTinker {
         }
         if (ModConfig.enableToolWeakening) {
             OverworldItemHandler.TOOL_BLACKLIST.put(
-                    new ResourceLocation("tinkerbetweenlands", "tinkers_tools"),
+                    new ResourceLocation(Tags.MOD_ID, "tinkers_tools"),
                     stack -> {
                         if (stack.getItem() instanceof ToolCore) {
                             if (stack.getItem() instanceof IBetweenlandsTool) return false;

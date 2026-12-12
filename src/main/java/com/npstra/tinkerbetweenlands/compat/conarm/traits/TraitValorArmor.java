@@ -52,6 +52,6 @@ public class TraitValorArmor extends AbstractArmorTrait {
     @Override
     public List<String> getExtraInfo(ItemStack armor, NBTTagCompound modifierTag) {
         String loc = String.format(LOC_Extra, getModifierIdentifier());
-        return java.util.Collections.singletonList(Util.translateFormatted(loc, 8));
+        return java.util.Collections.singletonList(Util.translateFormatted(loc, (int) (DAMAGE_REDUCTION_PER_PIECE * 100)));
     }
 }
