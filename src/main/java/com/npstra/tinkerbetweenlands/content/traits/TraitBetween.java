@@ -1,12 +1,15 @@
 package com.npstra.tinkerbetweenlands.content.traits;
 
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import slimeknights.tconstruct.library.tinkering.Category;
+import slimeknights.tconstruct.library.tools.ranged.ProjectileCore;
 import slimeknights.tconstruct.library.traits.AbstractTrait;
 import slimeknights.tconstruct.library.utils.TagUtil;
 import slimeknights.tconstruct.library.utils.TinkerUtil;
+import slimeknights.tconstruct.tools.ranged.item.Shuriken;
 import thebetweenlands.common.world.WorldProviderBetweenlands;
 import com.npstra.tinkerbetweenlands.api.IBetweenlandsTool;
 
@@ -23,7 +26,9 @@ public class TraitBetween extends AbstractTrait {
                         float damage, float newDamage, boolean isCritical) {
         if (player == null || player.world == null) return newDamage;
         if (!(player.world.provider instanceof WorldProviderBetweenlands)) return newDamage;
-        if (tool.getItem() instanceof IBetweenlandsTool) return newDamage;
+        Item item = tool.getItem();
+        if (item instanceof IBetweenlandsTool) return newDamage;
+        if (item instanceof ProjectileCore && !(item instanceof Shuriken)) return newDamage;
         return newDamage * PENALTY;
     }
 
